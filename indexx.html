@@ -1,0 +1,344 @@
+<!-- 
+Exercise: Understanding Pseudo-classes & Pseudo-elements
+
+Goal:
+Create a simple web page where we style links, buttons, and text 
+using pseudo-classes (:hover, :active, :focus, :nth-child) 
+and pseudo-elements (::before, ::after, ::first-letter, ::first-line).
+
+Instructions:
+1. Write the HTML first (basic text, buttons, links, list, paragraph).
+2. Add CSS styles step-by-step to demonstrate each concept.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pseudo-classes & Pseudo-elements Practice</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <style>
+    /* -------------------------------
+   General styling for visibility
+--------------------------------- */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f7f7f7;
+    }
+
+    /* -------------------------------
+   1. Pseudo-classes on links
+--------------------------------- */
+    .my-link {
+      text-decoration: none;
+      color: blue;
+      font-size: 18px;
+      padding: 5px 10px;
+      border: 2px solid blue;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    /* When mouse hovers */
+    .my-link:hover {
+      background-color: blue;
+      color: white;
+    }
+
+    /* When link is clicked and held */
+    .my-link:active {
+      transform: scale(0.95);
+    }
+
+    /* When visited */
+    .my-link:visited {
+      color: purple;
+      border-color: purple;
+    }
+
+    /* -------------------------------
+   2. Pseudo-classes on button
+--------------------------------- */
+    .my-button {
+      background-color: #ff9800;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    /* Hover state */
+    .my-button:hover {
+      background-color: #e68a00;
+    }
+
+    /* Focus state (when clicked or tabbed to) */
+    .my-button:focus {
+      outline: 3px solid #ffcc80;
+    }
+
+    /* -------------------------------
+   3. Pseudo-elements on text
+--------------------------------- */
+    .styled-text::first-letter {
+      font-size: 2em;
+      font-weight: bold;
+      color: crimson;
+    }
+
+    .styled-text::first-line {
+      font-style: italic;
+      color: darkblue;
+    }
+
+    /* -------------------------------
+   4. Pseudo-classes on list
+--------------------------------- */
+    .colorful-list li:nth-child(odd) {
+      background-color: #e0f7fa;
+    }
+
+    .colorful-list li:nth-child(even) {
+      background-color: #ffe0b2;
+    }
+
+    .colorful-list li:last-child {
+      background-color: #c8e6c9;
+      font-weight: bold;
+    }
+
+    /* -------------------------------
+   5. Pseudo-elements on headings
+--------------------------------- */
+    .decorated-title::before {
+      content: "🌟 ";
+    }
+
+    .decorated-title::after {
+      content: " 🌟";
+    }
+    /* STEP 6: Tooltip */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+    .tooltip::after {
+      content: "This is the tooltip text";
+      position: absolute;
+      bottom: 125%; /* above the text */
+      left: 50%;
+      transform: translateX(-50%);
+      background: black;
+      color: white;
+      padding: 5px;
+      border-radius: 5px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .tooltip:hover::after {
+      opacity: 1;
+    }
+
+    /* STEP 7: Disabled vs enabled buttons */
+    .state-button:enabled {
+      background-color: green;
+      color: white;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .state-button:disabled {
+      background-color: gray;
+      color: #ddd;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: not-allowed;
+    }
+
+    /* STEP 8: Every 3rd item */
+    .three-list li:nth-child(3n) {
+      background-color: lightpink;
+    }
+
+    /* STEP 9: Icons before/after list items */
+    .emoji-list li::before {
+      content: "🔥 ";
+    }
+    .emoji-list li::after {
+      content: " 🚀";
+    }
+
+    /* STEP 10: Input field focus & validity */
+    .email-input {
+      padding: 5px;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+    }
+    .email-input:focus {
+      border-color: blue;
+      outline: none;
+    }
+    .email-input:valid {
+      border-color: green;
+    }
+    .email-input:invalid {
+      border-color: red;
+    }
+    .info-box {
+      position: relative; /* base for absolute positioning */
+      width: 250px;
+      height: 150px;
+      background-color: lightblue;
+      border: 2px solid steelblue;
+      padding: 10px;
+      font-size: 16px;
+      margin: 30px;
+    }
+
+    /* Pseudo-element positioned in top-right */
+    .info-box::before {
+      content: "INFO";
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: orange;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    /* Optional: Change label text on hover */
+    .info-box:hover::before {
+      content: "HELLO!";
+    }
+  </style>
+  <body>
+    <!-- STEP 1: Create a clickable link to demonstrate pseudo-classes -->
+    <!-- Later, in CSS: Style :hover (change color), :active (shrink), :visited (different color) -->
+    <a href="https://example.com" target="_blank" class="my-link"
+      >Visit Example</a
+    >
+
+    <!-- STEP 2: Create a button for hover and focus states -->
+    <!-- Later in CSS: Style :hover (change background), :focus (outline glow) -->
+    <button class="my-button">Click Me</button>
+
+    <!-- STEP 3: Create a paragraph to show pseudo-elements -->
+    <!-- Later in CSS:
+       ::first-letter (make the first letter big and colored)
+       ::first-line (change style of the first line)
+  -->
+    <p class="styled-text">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tincidunt
+      lacus sed justo tincidunt, ac feugiat elit dapibus. Donec ultrices magna
+      vel lorem tincidunt, sed luctus nisi dapibus.
+    </p>
+
+    <!-- STEP 4: Create a list to demonstrate :nth-child and :last-child -->
+    <!-- Later in CSS:
+       :nth-child(odd) (background one color)
+       :nth-child(even) (background another color)
+       :last-child (highlight the last item differently)
+  -->
+    <ul class="colorful-list">
+      <li>List Item 1</li>
+      <li>List Item 2</li>
+      <li>List Item 3</li>
+      <li>List Item 4</li>
+      <li>List Item 5</li>
+    </ul>
+
+    <!-- STEP 5: Create a heading with ::before and ::after -->
+    <!-- Later in CSS:
+       ::before - add a decorative icon/emoji before the heading
+       ::after - add a line or emoji after the heading
+  -->
+    <h2 class="decorated-title">My Awesome Title</h2>
+
+    <!-- ==============================
+         STEP 6: Tooltip with :hover + ::after
+         Later in CSS:
+         1. Hide tooltip text initially
+         2. On hover, show it with ::after
+         3. Style and position it above text
+    =============================== -->
+    <p class="tooltip">Hover over me for a tooltip</p>
+
+    <!-- ==============================
+         STEP 7: Disabled vs enabled buttons
+         Later in CSS:
+         1. :enabled - normal state
+         2. :disabled - greyed out, no pointer
+    =============================== -->
+    <button class="state-button" disabled>Can't Click Me</button>
+    <button class="state-button">Click Me</button>
+
+    <!-- ==============================
+         STEP 8: Highlight every 3rd list item
+         Later in CSS:
+         1. :nth-child(3n) - every third item special style
+    =============================== -->
+    <ul class="three-list">
+      <li>Item 1</li>
+      <li>Item 2</li>
+      <li>Item 3</li>
+      <li>Item 4</li>
+      <li>Item 5</li>
+      <li>Item 6</li>
+    </ul>
+
+    <!-- ==============================
+         STEP 9: Icons before and after list items
+         Later in CSS:
+         1. ::before - emoji before text
+         2. ::after - emoji after text
+    =============================== -->
+    <ul class="emoji-list">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+
+    <!-- ==============================
+         STEP 10: Input field focus and validity states
+         Later in CSS:
+         1. :focus - blue border
+         2. :valid - green border
+         3. :invalid - red border
+    =============================== -->
+    <form>
+      <label
+        >Email:
+        <input type="email" class="email-input" required />
+      </label>
+    </form>
+
+    <!-- 
+Exercise: Positioned Label using Pseudo-elements
+
+Goal:
+Create a box with some text, and add an extra label using ::before or ::after.
+The label should be positioned in a specific place (e.g., top-right corner).
+
+Instructions:
+1. Style the .info-box with position: relative so pseudo-elements can be placed inside.
+2. Use ::before to add the text "INFO".
+3. Absolutely position the label in the top-right corner.
+4. Give the label a background color, padding, and rounded corners.
+-->
+
+    <div class="info-box">Hover over this box to see magic!</div>
+  </body>
+</html>

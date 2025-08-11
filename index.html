@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    .btn {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      /* transition-property: transform;
+      transition-duration: 0.3s;
+      transition-timing-function: ease;
+      transition-delay: 0s; */
+      transition: transform 0.3s, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+      transform: translateY(-10px);
+      color: aqua;
+    }
+    .heading {
+      animation-name: slideInLeft;
+      animation-duration: 1s;
+      animation-timing-function: ease-in-out;
+      animation-delay: 0s;
+      animation-iteration-count: 1;
+      animation-direction: normal; /*or reverse */
+
+      /* short */
+      animation: slideInLeft 1s ease-in delay iteration-count direction
+        fill-mode;
+    }
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-300px);
+      }
+      to {
+        translate: translateX(0);
+      }
+    }
+
+    /* pseudo classes and elements */
+    .list li:nth-child(even) {
+      background-color: #e0e0e0;
+    }
+    .list li:nth-child(odd)::before {
+      content: "Odd Item: ";
+      color: #007bff;
+    }
+  </style>
+  <body>
+    <button class="btn">Learn More</button>
+    <h1 class="heading">Hello, world</h1>
+    <div class="list">
+      <li>test</li>
+      <li>test</li>
+      <li>test</li>
+      <li>test</li>
+    </div>
+  </body>
+</html>
